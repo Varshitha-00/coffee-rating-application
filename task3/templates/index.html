@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Coffee Rating App</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#8B4513,#D2691E,#F4A460);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    color:#6F4E37;
+}
+
+.card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#fff8f0;
+    margin:15px 0;
+    padding:15px;
+    border-radius:12px;
+    transition:.3s;
+    box-shadow:0 3px 8px rgba(0,0,0,.1);
+}
+
+.card:hover{
+    transform:translateY(-3px);
+}
+
+.name{
+    font-size:22px;
+    font-weight:bold;
+    color:#5C4033;
+}
+
+.vote{
+    font-size:18px;
+    color:#444;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(90deg,#ff9800,#ff5722);
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 5px 10px rgba(0,0,0,.3);
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>☕ Coffee Rating Application</h1>
+
+<div id="coffeeList"></div>
+
+</div>
+
+<script>
+
+async function loadCoffee(){
+
+    const res = await fetch("/coffees");
+    const coffees = await res.json();
+
+    const list = document.getElementById("coffeeList");
+
+    list.innerHTML="";
+
+    coffees.forEach(c=>{
+
+        list.innerHTML += `
+
+        <div class="card">
+
+            <div>
+
+                <div class="name">${c.name}</div>
+
+                <div class="vote">Votes : ${c.votes}</div>
+
+            </div>
+
+            <button onclick="vote(${c.id})">
+                👍 Vote
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+async function vote(id){
+
+    await fetch("/vote/"+id,{
+        method:"POST"
+    });
+
+    loadCoffee();
+
+}
+
+loadCoffee();
+
+</script>
+
+</body>
+
+</html>
